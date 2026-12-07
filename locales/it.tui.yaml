@@ -647,7 +647,6 @@ pickers.session.title: "Sessioni"
 
 prompt.approval.always: "Consenti sempre"
 prompt.approval.deny: "Nega"
-prompt.approval.moreLines: "… +{0} riga/righe (testo completo sopra)"
 prompt.approval.once: "Consenti una volta"
 prompt.approval.session: "Consenti per questa sessione"
 prompt.approval.title: "⚠ approvazione richiesta"
@@ -857,15 +856,10 @@ slashCmd.ops.browser.connected: "browser connesso: {0}"
 slashCmd.ops.browser.connectedLive: "Browser connesso a un browser Chromium attivo via CDP"
 slashCmd.ops.browser.disconnected: "browser disconnesso"
 slashCmd.ops.browser.endpoint: "Endpoint: {0}"
-slashCmd.ops.browser.modeBrowserUse: "Browser: modalità Browser Use (browser_exec tramite la Browser Use CLI 3.0)"
-slashCmd.ops.browser.newSessionsOnly: "vale per le nuove sessioni — questa mantiene gli strumenti attuali (/new per avviarne una)"
 slashCmd.ops.browser.nextCallUsesEndpoint: "la prossima chiamata allo strumento browser userà questo endpoint CDP"
 slashCmd.ops.browser.notConnected: "browser non connesso (prova /browser connect <url> o imposta browser.cdp_url in config.yaml)"
 slashCmd.ops.browser.urlUnavailable: "(url non disponibile)"
 slashCmd.ops.browser.usage: "uso: /browser [connect|disconnect|status|use] [url] · permanente: imposta browser.cdp_url in config.yaml"
-slashCmd.ops.browser.useDisabled: "Modalità Browser Use disattivata — strumenti browser integrati ripristinati"
-slashCmd.ops.browser.useEnabled: "Modalità Browser Use attiva — browser_exec tramite la Browser Use CLI 3.0"
-slashCmd.ops.browser.useUsage: "Uso: /browser use [off]"
 slashCmd.ops.reloadEnv.reloadedOne: ".env ricaricato ({0} variabile aggiornata)"
 slashCmd.ops.reloadEnv.reloadedOther: ".env ricaricato ({0} variabili aggiornate)"
 slashCmd.ops.reloadMcp.complete: "ricaricamento completato"
@@ -1281,3 +1275,125 @@ userMessages.turn.layer.streaming.hintNoRetry: "Scegli un altro modello con /mod
 userMessages.turn.layer.streaming.title: "La connessione al provider del modello è caduta a metà risposta"
 userMessages.turn.notAnswered: "{0}. Il tuo messaggio non ha ricevuto risposta."
 userMessages.turn.withProvider: "{0} ({1})"
+billing.keepGoing.body: Usa i tuoi crediti quando l'uso incluso finisce.
+billing.keepGoing.offLine: 'Continua con i crediti: disattivato (Hermes attende il reset)'
+billing.keepGoing.offNote: 'Disattivato: Hermes attende il reset.'
+billing.keepGoing.onLine: "Continua con i crediti: attivo (usa i tuoi crediti quando l'uso incluso finisce)"
+billing.keepGoing.rowTurnOff: 'Continua con i crediti: disattiva'
+billing.keepGoing.rowTurnOn: 'Continua con i crediti: attiva'
+billing.keepGoing.title: Continua con i crediti?
+billing.keepGoing.turnOn: Attiva
+billing.keepGoing.turnedOff: '✅ Continua con i crediti: disattivato. Hermes attende il reset.'
+billing.keepGoing.turnedOn: "✅ Continua con i crediti: attivo. Usa i tuoi crediti quando l'uso incluso finisce."
+canonical.controls.compressed: ✓ trascrizione compressa
+canonical.controls.compressedStale: la trascrizione compressa non è aggiornata; riapri la sessione
+canonical.controls.identityUnavailable: identità di esecuzione della sessione non disponibile; riconnettiti prima di modificare
+canonical.controls.modelUsage: 'uso: /model <modello> [--provider <provider>] [--session]'
+canonical.controls.retryUnsupported: '/retry: il nuovo tentativo non supporta contenuti multimediali o parti di contenuto sconosciute'
+canonical.images.noOwnerPath: Il caricamento dell'immagine non ha restituito un percorso proprietario
+canonical.images.tooLarge: L'immagine supera il limite di caricamento di 20 MiB
+canonical.images.unsupported: 'Immagine non supportata: attesi byte PNG, JPEG, GIF o WebP'
+canonical.launch.noTuiPolicy: il gateway non supporta la policy di sessione tui; aggiorna/riavvia il gateway
+canonical.queue.pasteNotApplied: "incolla scartato: la bozza in cui è stato incollato non c'è più"
+canonical.queue.statusInputNotSaved: input non salvato
+canonical.queue.unconfirmedPrefix: '[non confermato · Alt+K riprova] '
+canonical.queue.unknownExecution: esecuzione sconosciuta — Ctrl+X per eliminare prima di riprovare
+canonical.submit.admissionNotConfirmed: ammissione non confermata — input mantenuto; usa Alt+K per riprovare con la stessa identità
+canonical.submit.busyTextOnly: le correzioni in corso accettano solo testo — immagine mantenuta; inviala con /queue
+canonical.submit.correctionRejected: correzione rifiutata — input mantenuto
+canonical.submit.deliveryNotResent: consegna non confermata — controlla la sessione prima di inviare un nuovo input; l'input mantenuto non è stato reinviato
+canonical.submit.legacyDelivery: ammissione persistente non disponibile per questa sessione — uso della consegna legacy
+canonical.submit.legacyUnconfirmed: consegna legacy non confermata — input mantenuto; controlla la sessione prima di inviare un nuovo input
+canonical.submit.startupQuerySwitched: 'query di avvio saltata: la sessione attiva è cambiata'
+canonical.submit.statusAdmissionUnconfirmed: ammissione non confermata
+canonical.submit.statusDeliveryUnconfirmed: consegna non confermata
+canonical.submit.statusImageNotSubmitted: immagine non inviata
+composer.pasteCollapseHint: modifica del testo incollato · Ctrl+P comprime
+composer.pasteExpandHint: Ctrl+P espande l'incolla per leggere / modificare
+connectors.add.nameHint: Invio connetti · Esc annulla
+connectors.add.noApps: Nessun connettore disponibile da aggiungere.
+connectors.add.pickApp: Aggiungere un account a quale app?
+connectors.add.pickHint: ↑/↓ seleziona · Invio scegli · Esc annulla
+connectors.empty: Ancora nessun account dei connettori. Premi a per aggiungerne uno.
+connectors.hint: r rinomina · a aggiungi · c riconnetti · x rimuovi · Tab ritirati · Esc/q chiudi
+connectors.hintHealthy: r rinomina · a aggiungi · x rimuovi · Tab ritirati · Esc/q chiudi
+connectors.link.hint: Invio apri nel browser · Esc smetti di attendere
+connectors.link.starting: Avvio…
+connectors.link.waiting: In attesa che tu finisca nel browser…
+connectors.loading: caricamento account…
+connectors.notice.browserDidNotOpen: Il browser non si è aperto. Copia il link qui sopra.
+connectors.notice.nameInvalid: Usa da 1 a 32 lettere minuscole, cifre o -, iniziando con una lettera o una cifra.
+connectors.notice.nameTaken: Questo nome è già in uso.
+connectors.notice.retiredNoReconnect: Un account ritirato non può essere riconnesso. Aggiungi invece un altro account.
+connectors.notice.stopped: Attesa interrotta. Il link funziona finché non scade.
+connectors.notice.waitEnded: "Attesa interrotta: il link è scaduto. L'elenco mostra lo stato dell'account."
+connectors.rename.hint: Invio salva · Esc annulla
+connectors.status.active: attivo
+connectors.status.expired: scaduto
+connectors.status.failed: non riuscito
+connectors.status.inactive: inattivo
+connectors.status.pending: in attesa
+connectors.status.retired: ritirato
+connectors.status.revoked: revocato
+connectors.title: Account dei connettori
+connectors.unnamedTag: (senza nome)
+hints.pasteExpand: espandi / comprimi un chip di testo incollato (quelli inviati se il campo non ne ha)
+hints.rewindPicker: 'composer vuoto, inattivo: Esc poi Esc sfoglia i prompt precedenti da modificare (/rewind)'
+libText.billingDialog.limitCreditsAdd: Oppure aggiungi crediti con /billing topup.
+libText.billingDialog.limitCreditsBoth: Oppure aggiungi crediti e attiva Continua con i crediti in /billing topup.
+libText.billingDialog.limitCreditsUse: Oppure attiva Continua con i crediti in /billing topup per usare i tuoi crediti.
+libText.billingDialog.limitOpenTopup: Apri /billing topup
+libText.billingDialog.limitTitle: Limite raggiunto
+pickers.model.plan.free: Gratis
+pickers.model.plan.limitNames.day: giornaliero
+pickers.model.plan.limitNames.month: mensile
+pickers.model.plan.limitNames.top_tier: mensile dei modelli grandi
+pickers.model.plan.limitNames.week: settimanale
+pickers.model.plan.limitThenCredits: i modelli a pagamento ora usano i tuoi crediti (a consumo)
+pickers.model.plan.limitThenCreditsLarge: i modelli grandi ora usano i tuoi crediti (a consumo)
+pickers.model.plan.limitThenWait: solo modelli gratuiti fino ad allora
+pickers.model.plan.limitThenWaitLarge: modelli grandi in pausa fino ad allora
+pickers.model.plan.sectionOther: Altri modelli
+pickers.model.plan.sectionRecommended: Consigliati
+pickers.session.errors.notAttached: questa vista non è collegata a quella sessione — non è stato chiuso nulla
+prompt.approval.tell: No, e di' a Hermes cosa fare invece
+prompt.approval.tellHint: scrivi cosa dovrebbe fare Hermes invece · Invio nega e invia · Esc indietro
+prompt.rewind.browse: Navigazione trascrizione · ↑↓/jk scorri · ←→/hl prompt · ↵ modifica · f dirama · esc indietro
+prompt.rewind.prime: esc di nuovo per modificare il messaggio precedente
+slashCmd.core.clear.previousKeptRunning: nuova sessione avviata · la precedente continua in background (Ctrl+X per passare)
+slashCmd.core.help.connectors: gestisci gli account dei connettori (rinomina, aggiungine un altro, riconnetti, rimuovi)
+slashCmd.core.queue.empty: La coda è vuota.
+slashCmd.core.queue.gatewayFifo: Il gateway esegue i prompt nell'ordine di invio; modificane o rimuovine uno invece.
+slashCmd.core.queue.usage: 'Uso: /queue <prompt> | /queue list | /queue edit N <prompt> | /queue rm N | /queue move DA A | /queue clear'
+slashCmd.core.queue.usageAdd: 'Uso: /queue add <prompt>'
+slashCmd.core.queue.usageEdit: 'Uso: /queue edit <numero> <nuovo prompt>'
+slashCmd.core.queue.usageMove: 'Uso: /queue move <da> <a>'
+slashCmd.core.queue.usageRemove: 'Uso: /queue rm <numero>'
+slashCmd.core.rewind.cancelled: ↺ Riavvolgimento annullato; non è stato rimosso nulla.
+slashCmd.core.rewind.editNotSent: '↺ modifica non inviata: la sessione è cambiata prima del riavvolgimento, quindi nulla è stato rimosso (↑ richiama il testo)'
+slashCmd.core.rewind.editNotSentUnknown: '↺ modifica non inviata: la sessione è cambiata durante il riavvolgimento, quindi potrebbe essere stato applicato; controlla quella sessione (↑ richiama il testo)'
+slashCmd.core.rewind.noPrevious: Nessun messaggio precedente da modificare.
+slashCmd.core.rewind.nothing: niente a cui riavvolgere
+slashCmd.core.rewind.unsupported: /rewind richiede il gateway condiviso (hermes serve)
+slashCmd.core.save.legacyRefused: "non salvato: questo gateway non offre l'esportazione di /save (un gateway più vecchio, o un sidecar senza l'autorità di sessione), quindi non può scrivere una copia oscurata, con nome o in md/html. Collegati al gateway che possiede la sessione o aggiornalo, oppure usa /save senza opzioni per scrivere JSON grezzo sull'host del gateway."
+slashCmd.ops.pluginsUpdate.current: = già aggiornato
+slashCmd.ops.pluginsUpdate.failed: ✗ non riuscito
+slashCmd.ops.pluginsUpdate.needsReview: '! da verificare'
+slashCmd.ops.pluginsUpdate.none: Nessun aggiornamento dei plugin da applicare.
+slashCmd.ops.pluginsUpdate.review: Verificali con `hermes plugins update <name>` in un terminale.
+slashCmd.ops.pluginsUpdate.running: controllo aggiornamenti dei plugin installati…
+slashCmd.ops.pluginsUpdate.title: 'Aggiornamenti plugin:'
+slashCmd.ops.pluginsUpdate.updated: ✓ aggiornato
+slashCmd.ops.reloadEnv.usage: 'uso: /reload [mcp [now|always]|skills]'
+slashCmd.session.model.confirmStale: 'Modello non cambiato: la sessione è cambiata prima della conferma; esegui di nuovo /model.'
+slashCmd.session.usage.cacheCold: 'Cache del prompt: fredda (il prossimo messaggio rielabora tutto il prompt)'
+slashCmd.topup.billingUsage: 'uso: /billing [topup|upgrade]'
+status.cacheCold: ○ fredda
+status.cacheLive: ● attiva
+userMessages.rpc.launchCredentialsChanged: Questa chat non può più usare la chiave API con cui è stata avviata (è stata cambiata o rimossa), quindi l'operazione non è stata eseguita. Una chat non passa mai da sola a una chiave diversa. Digita /new per avviare una nuova chat con la tua chiave attuale.
+userMessages.rpc.sessionHasChildren: Questa chat ha sessioni figlie (come esecuzioni di subagenti) che eliminarla rimuoverebbe a loro volta, quindi non è stata eliminata.
+userMessages.rpc.sessionReadOnly: Questa chat è una cronologia salvata che Hermes può mostrare ma non continuare, quindi il tuo messaggio non è stato eseguito. Digita /new per avviare una nuova chat.
+userMessages.rpc.shellBackendRefusedUnnamed: I comandi ! vengono eseguiti sull'host del gateway, ma il backend di terminale di questa sessione non è locale, quindi il comando non è stato eseguito. Chiedi invece all'agente di eseguirlo.
+userMessages.turn.code.localRuntimeUnavailable.hint: Prova /retry quando è attivo, oppure cambia con /model.
+userMessages.turn.code.localRuntimeUnavailable.hintNoRetry: Avvia il server dei modelli locale (app desktop di Hermes, oppure `hermes model` → Local models), oppure cambia con /model.
+userMessages.turn.code.localRuntimeUnavailable.title: Il server dei modelli locale non è in esecuzione
