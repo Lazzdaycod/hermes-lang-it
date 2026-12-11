@@ -227,17 +227,14 @@ def _gh_latest_release() -> dict:
     (es. v1.0.0) che GitHub puo' marcare come "latest". Si scorre l'elenco
     delle release e si prende il tag build piu' alto.
 
-    Usa un token GitHub solo se l'utente lo ha gia' impostato nell'ambiente
-    (GH_TOKEN/GITHUB_TOKEN): il plugin non lo richiede a `gh` ne' lo scrive.
+    Usa l'API GitHub anonima (60 richieste/ora): il plugin non legge
+    né scrive token, e non chiede credenziali a `gh`.
     """
     now = time.monotonic()
     if _gh_latest_cache["data"] is not None and now - _gh_latest_cache["ts"] <= _GH_LATEST_TTL:
         return _gh_latest_cache["data"]
     headers = {"Accept": "application/vnd.github+json",
                "User-Agent": "hermes-llama-cpp-plugin"}
-    tok = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-    if tok:
-        headers["Authorization"] = f"Bearer {tok}"
     req = urllib.request.Request(
         f"https://api.github.com/repos/{_GH_REPO}/releases?per_page=30", headers=headers)
     try:
@@ -246,7 +243,7 @@ def _gh_latest_release() -> dict:
     except urllib.error.HTTPError as exc:
         if exc.code in (403, 429):
             raise RuntimeError(
-                "GitHub rate limit (anonymous: 60 req/h) — set GH_TOKEN or retry later")
+                "GitHub rate limit (anonimo: 60 req/h) — riprova piu' tardi")
         raise RuntimeError(f"GitHub HTTP {exc.code}")
     best: tuple[int, dict] | None = None
     for rel in releases if isinstance(releases, list) else []:
