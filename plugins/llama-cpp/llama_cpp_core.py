@@ -23,6 +23,7 @@ import re
 import subprocess
 import threading
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -180,26 +181,35 @@ def detect_backend(state: dict | None = None) -> dict:
 
 
 def router_probe(timeout_s: float = 4.0) -> dict:
-    """Probe the managed router: running flag + port + pid. No key exposed."""
+    """Probe the managed router: running flag + port + pid.
+
+    The request is deliberately credential-free: the catalog build must not
+    read the runtime API key from server.json. If the server requires a key,
+    the status is marked unavailable but the running flag/port/pid are still
+    reported.
+    """
     state = read_server_state()
     port = None
     m = re.search(r":(\d{2,5})/", str(state.get("base_url") or ""))
     if m:
         port = int(m.group(1))
     pid = state.get("pid")
-    out = {"running": False, "port": port, "pid": pid, "models": {}}
+    out = {"running": False, "port": port, "pid": pid,
+           "models": {}, "status_available": False}
     if not port:
         return out
     try:
-        req = urllib.request.Request(
-            f"http://127.0.0.1:{port}/models",
-            headers={"Authorization": f"Bearer {state.get('api_key') or ''}"},
-        )
+        req = urllib.request.Request(f"http://127.0.0.1:{port}/models")
         with urllib.request.urlopen(req, timeout=timeout_s) as r:
             data = json.loads(r.read() or b"{}")
         out["running"] = True
+        out["status_available"] = True
         for item in data.get("data", []):
             out["models"][item.get("id")] = (item.get("status") or {}).get("value", "unknown")
+    except urllib.error.HTTPError as exc:
+        if exc.code in (401, 403):
+            # The server is up but requires a credential we must not read.
+            out["running"] = True
     except Exception:
         pass
     return out
@@ -210,7 +220,9 @@ def _router_request(route: str, body: dict | None = None, timeout_s: float = 30.
     m = re.search(r":(\d{2,5})/", str(state.get("base_url") or ""))
     if not m:
         raise RuntimeError("no managed router state (runtimes/llamacpp/server.json)")
-    headers = {"Authorization": f"Bearer {state.get('api_key') or ''}"}
+    # No credential: the catalog build must not read the runtime API key.
+    # Routes that need it are guarded in plugin_api.py and return 501.
+    headers = {}
     if body is not None:
         headers["Content-Type"] = "application/json"
     req = urllib.request.Request(
@@ -767,38 +779,6 @@ def hermes_local_models() -> list:
 # Status snapshot (single call, used by /status and the agent tool)
 # ---------------------------------------------------------------------------
 
-_SERVER_CMD: str | None = None
-_SERVER_CMD_AT: float = 0.0
-
-
-def server_command() -> str | None:
-    """Command line of the running llama-server process (cached 60s).
-
-    Windows: PowerShell Get-CimInstance (no wmic dependency); POSIX: /proc.
-    """
-    global _SERVER_CMD, _SERVER_CMD_AT
-    if _SERVER_CMD is not None and time.time() - _SERVER_CMD_AT < 60:
-        return _SERVER_CMD
-    state = read_server_state()
-    pid = state.get("pid")
-    cmd: str | None = None
-    try:
-        if pid:
-            if os.name == "nt":
-                r = subprocess.run(
-                    ["powershell", "-NoProfile", "-Command",
-                     "(Get-CimInstance Win32_Process -Filter 'ProcessId=%d').CommandLine" % int(pid)],
-                    capture_output=True, text=True, timeout=15)
-                cmd = (r.stdout or "").strip() or None
-            elif os.path.exists("/proc/%s/cmdline" % pid):
-                raw = Path("/proc/%s/cmdline" % pid).read_bytes()
-                cmd = raw.replace(b"\0", b" ").decode(errors="replace").strip() or None
-    except Exception:
-        cmd = None
-    _SERVER_CMD, _SERVER_CMD_AT = cmd, time.time()
-    return cmd
-
-
 def status_snapshot() -> dict:
     backend = detect_backend()
     probe = router_probe()
@@ -822,8 +802,9 @@ def status_snapshot() -> dict:
         "active_model": active_model(),
         "models_dir": str(models_dir()),
         "router_models": probe.get("models") or {},
+        "runtime_controls_available": False,
+        "router_status_available": bool(probe.get("status_available")),
         "presets": presets,
-        "server_command": server_command() if probe.get("running") else None,
         "window_overrides": read_window_overrides(),
         "valid_cache_types": list(VALID_CACHE_TYPES),
         "valid_flash_attn": list(VALID_FLASH_ATTN),

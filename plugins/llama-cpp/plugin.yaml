@@ -1,6 +1,6 @@
 name: llama-cpp
-version: "1.2.2"
-description: "llama.cpp server manager (catalog build): detect GPU architecture, list local GGUF models, per-model presets, load/unload, benchmark. Management controls (update/stop/restart/build select/delete) are not included to follow the catalog policy - see the full version in Lazzdaycod/hermes-lang-it."
+version: "1.2.3"
+description: "llama.cpp server manager (catalog build): detect GPU architecture, list local GGUF models and per-model presets. Runtime actions (load/unload, apply/reload, benchmark) are omitted because they require the managed runtime credential; use Settings → Local models or the full version in Lazzdaycod/hermes-lang-it. Management controls (update/stop/restart/build select/delete) are not included to follow the catalog policy."
 author: lazzo
 kind: standalone
 requires_hermes: ">=0.23.0"

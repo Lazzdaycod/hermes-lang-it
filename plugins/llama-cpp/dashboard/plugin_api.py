@@ -62,6 +62,20 @@ from llama_cpp_core import (  # noqa: E402
 
 router = APIRouter()
 
+# The catalog build must not read the runtime credential from server.json and
+# must not drive the managed runtime. Actions that need it return 501 until
+# Hermes exposes a public runtime API (hermes-agent#157878).
+RUNTIME_CONTROLS_AVAILABLE = False
+
+
+def _runtime_controls_unavailable():
+    return JSONResponse(
+        {"ok": False,
+         "error": "runtime controls are not available in the catalog build "
+                  "until Hermes exposes a public runtime API"},
+        status_code=501,
+    )
+
 
 @router.get("/status")
 async def get_status():
@@ -81,6 +95,8 @@ async def get_models(dir: list[str] = Query(default=[])):
 
 @router.post("/apply")
 async def post_apply(body: dict):
+    if not RUNTIME_CONTROLS_AVAILABLE:
+        return _runtime_controls_unavailable()
     result = apply_preset(
         model_id=body.get("model"),
         options=body.get("options") or {},
@@ -91,12 +107,16 @@ async def post_apply(body: dict):
 
 @router.post("/load")
 async def post_load(body: dict):
+    if not RUNTIME_CONTROLS_AVAILABLE:
+        return _runtime_controls_unavailable()
     result = load_model_async(body.get("model"))
     return JSONResponse(result, status_code=200 if result.get("ok") else 400)
 
 
 @router.post("/unload")
 async def post_unload(body: dict):
+    if not RUNTIME_CONTROLS_AVAILABLE:
+        return _runtime_controls_unavailable()
     result = unload_model_async(body.get("model"))
     return JSONResponse(result, status_code=200 if result.get("ok") else 400)
 
@@ -433,6 +453,8 @@ async def cap_user_ctx(body: dict = None):
     (default USER_CTX_CAP). I modelli con window override restano invariati.
     Restituisce l'elenco dei modelli cambiati.
     """
+    if not RUNTIME_CONTROLS_AVAILABLE:
+        return _runtime_controls_unavailable()
     raw = (body or {}).get("cap")
     try:
         cap = int(raw) if raw not in (None, "") else USER_CTX_CAP
@@ -643,6 +665,8 @@ def _run_bench(model: str, mode: str, prompt_tokens: int, output_tokens: int,
 @router.post("/bench")
 async def run_bench(body: dict = None):
     """Benchmark di velocita' (tok/s) sul modello caricato, via API del server."""
+    if not RUNTIME_CONTROLS_AVAILABLE:
+        return _runtime_controls_unavailable()
     body = body or {}
     model = str(body.get("model") or "").strip()
     if not model:

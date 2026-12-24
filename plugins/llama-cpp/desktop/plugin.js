@@ -142,6 +142,7 @@ const LOCALES = {
     'opts.preset': 'Preset for active model',
     'opts.hint': 'These are the flags actually in force. The runtime may rewrite some of them (context, GPU spilling) the next time the server is restarted.',
     'opts.none': 'No server running.',
+    'opts.controlsOff': 'Runtime actions are disabled in the catalog build until Hermes exposes a public runtime API.',
     'field.cache_type_k': 'KV cache K (cache-type-k)',
     'field.cache_type_v': 'KV cache V (cache-type-v)',
     'field.flash_attn': 'Flash attention (flash-attn)',
@@ -269,6 +270,7 @@ const LOCALES = {
     'opts.preset': 'Preset modello attivo',
     'opts.hint': 'Questi sono i flag realmente in forza. Il runtime può riscriverne alcuni (contesto, spill su GPU) al prossimo riavvio del server.',
     'opts.none': 'Nessun server in esecuzione.',
+    'opts.controlsOff': 'Azioni di runtime disattivate nella build catalogo finché Hermes non espone un\'API pubblica di runtime.',
     'field.cache_type_k': 'KV cache K (cache-type-k)',
     'field.cache_type_v': 'KV cache V (cache-type-v)',
     'field.flash_attn': 'Flash attention (flash-attn)',
@@ -1709,18 +1711,10 @@ function Page({ ctx }) {
                   className: 'mb-3 text-xs text-(--ui-text-secondary)',
                   children: t('opts.hint')
                 }),
-                status && status.server_command ? (
-                  jsxs('div', {
-                    children: [
-                      jsx('div', {
-                        className: 'mb-1 text-[11px] font-medium text-(--ui-text-secondary)',
-                        children: t('opts.cmd')
-                      }),
-                      jsx('pre', {
-                        className: 'mb-3 overflow-x-auto rounded-lg border border-(--ui-stroke-secondary) bg-(--ui-bg-quinary) p-3 text-[11px] leading-relaxed',
-                        children: status.server_command
-                      })
-                    ]
+                status && status.runtime_controls_available === false ? (
+                  jsx('div', {
+                    className: 'mb-3 rounded-lg border border-(--ui-stroke-secondary) bg-(--ui-bg-quinary) p-3 text-xs leading-relaxed text-(--ui-text-secondary)',
+                    children: t('opts.controlsOff')
                   })
                 ) : (
                   jsx('div', {

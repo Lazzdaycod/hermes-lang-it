@@ -95,15 +95,24 @@ opt-in: enable the plugin in **Capabilities → Plugins**.
 - Benchmark calls go to the **local** llama.cpp server only.
 - Update checks fetch public GitHub release metadata (`ggml-org/llama.cpp`)
   and are read-only; installing a build is an explicit user action, executed
-  by the core's package manager from Settings → Local models. A GitHub token
-  is used **only if the user already set `GH_TOKEN`/`GITHUB_TOKEN` in the
-  environment** — the plugin never runs `gh auth token` and never writes
-  credentials into the process environment.
+  by the core's package manager from Settings → Local models. The catalog
+  build never reads `GH_TOKEN`/`GITHUB_TOKEN` and never runs `gh auth token`.
 - Local endpoint discovery probes the `/models` route of local `base_url`s
   found in `config.yaml` **without credentials**; no `api_key` is read from
   the config.
 - No telemetry, no credentials in the UI, no third-party network calls beyond
   the public GitHub release metadata above.
+
+## Catalog build limits
+
+The catalog build does not read the managed runtime credential from
+`runtimes/llamacpp/server.json`, so it cannot load/unload models, apply
+presets (which reload the router) or run benchmarks. Those actions return
+`501` and are omitted until Hermes exposes a public runtime API
+(NousResearch/hermes-agent#157878). The full version in `main` keeps them.
+
+Model status may show as unknown while the server requires a credential; the
+server flag, port and PID are still reported.
 
 ## License
 
